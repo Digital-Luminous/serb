@@ -6,6 +6,7 @@
     left: 0;
 
     height: 15.5rem;
+    overflow: visible;
 }
 
 .l-header .l-inner {
@@ -13,7 +14,7 @@
 }
 
 .l-header.is-open {
-    background-color: color(purple-1);
+    background-color: color(white-1);
 }
 
 body.is-modal-open .l-header {

@@ -36,6 +36,10 @@ const Search = {
 
     oppenedMenuItems.forEach(openedMenuItem => {
       openedMenuItem.classList.remove(state.isOpen);
+      const button = openedMenuItem.querySelector('.js-menu-btn');
+      if (button) {
+        button.setAttribute('aria-expanded', 'false');
+      }
     });
   },
   handleToggleSearch: () => {

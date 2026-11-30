@@ -126,7 +126,7 @@ function OptanonWrapper() { }
 				</div>
 				<div class="c-header__row">
 					<div class="c-header__column">
-						<nav class="c-header__nav js-main-menu" aria-label="Main menu">
+						<nav id="main-menu" class="c-header__nav js-main-menu" aria-label="Main menu">
 							<div class="c-main-nav-box">
 								<?php
 									$menu_param = array(
