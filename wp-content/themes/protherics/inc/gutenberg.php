@@ -462,6 +462,30 @@ function protherics_acf_gutenberg_blocks() {
             )
         );
 
+        acf_register_block(
+            array(
+                'name' => 'image-cards',
+                'title' => __( 'Image cards', 'protherics' ),
+                'description' => __( 'Repeater of cards with image, title and text', 'protherics' ),
+                'render_callback' => 'protherics_render_acf_block',
+                'category' => 'protherics-blocks',
+                'icon' => 'grid-view',
+                'keywords' => array(),
+            )
+        );
+
+        acf_register_block(
+            array(
+                'name' => 'our-values-icons',
+                'title' => __( 'Our values icons', 'protherics' ),
+                'description' => __( 'Title and text, then a repeater of items with icon, title and text', 'protherics' ),
+                'render_callback' => 'protherics_render_acf_block',
+                'category' => 'protherics-blocks',
+                'icon' => 'grid-view',
+                'keywords' => array(),
+            )
+        );
+
     }
 }
 add_action( 'acf/init', 'protherics_acf_gutenberg_blocks' );
@@ -526,6 +550,8 @@ function protherics_allowed_block_types( $allowed_blocks, $post ) {
             'acf/statistic',
             'acf/join-us',
             'acf/our-strategy',
+            'acf/image-cards',
+            'acf/our-values-icons',
         );
     }
     return $blocks;
