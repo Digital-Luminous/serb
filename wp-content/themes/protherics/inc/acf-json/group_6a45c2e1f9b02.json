@@ -4,8 +4,8 @@
     "fields": [
         {
             "key": "field_6a45c2e1f9b11",
-            "label": "Title",
-            "name": "title",
+            "label": "Central title",
+            "name": "central_title",
             "aria-label": "",
             "type": "text",
             "instructions": "",
@@ -24,8 +24,8 @@
         },
         {
             "key": "field_6a45c2e1f9b12",
-            "label": "Text",
-            "name": "text",
+            "label": "Central text",
+            "name": "central_text",
             "aria-label": "",
             "type": "wysiwyg",
             "instructions": "",
@@ -153,5 +153,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1764494400
+    "modified": 1764502000
 }

@@ -1,6 +1,6 @@
 <?php
-	$title = get_field( 'title' );
-	$text  = get_field( 'text' );
+	$title = get_field( 'central_title' );
+	$text  = get_field( 'central_text' );
 	$items = get_field( 'items' );
 ?>
 

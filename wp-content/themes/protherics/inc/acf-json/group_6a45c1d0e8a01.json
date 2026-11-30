@@ -1,6 +1,6 @@
 {
     "key": "group_6a45c1d0e8a01",
-    "title": "Block: Image cards",
+    "title": "Block: Image text cards",
     "fields": [
         {
             "key": "field_6a45c1d0e8a11",
@@ -113,5 +113,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1764493620
+    "modified": 1764502400
 }

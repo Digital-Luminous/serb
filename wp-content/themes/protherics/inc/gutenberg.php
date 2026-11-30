@@ -465,7 +465,7 @@ function protherics_acf_gutenberg_blocks() {
         acf_register_block(
             array(
                 'name' => 'image-cards',
-                'title' => __( 'Image cards', 'protherics' ),
+                'title' => __( 'Image text cards', 'protherics' ),
                 'description' => __( 'Repeater of cards with image, title and text', 'protherics' ),
                 'render_callback' => 'protherics_render_acf_block',
                 'category' => 'protherics-blocks',
@@ -478,7 +478,7 @@ function protherics_acf_gutenberg_blocks() {
             array(
                 'name' => 'our-values-icons',
                 'title' => __( 'Our values icons', 'protherics' ),
-                'description' => __( 'Title and text, then a repeater of items with icon, title and text', 'protherics' ),
+                'description' => __( 'Central title and central text, then a repeater of items with icon, title and text', 'protherics' ),
                 'render_callback' => 'protherics_render_acf_block',
                 'category' => 'protherics-blocks',
                 'icon' => 'grid-view',
