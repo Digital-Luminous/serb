@@ -7,8 +7,8 @@
 	}
 
 	@include media(desktop-small) {
-		margin-top: 12.5rem;
-		margin-bottom: 52px;
+		margin-top: 6.25rem;
+		margin-bottom: 26px;
 	}
 
 	@include media(mobile, desktop-small) {

@@ -1,9 +1,9 @@
 .l-location-map {
-    margin-top: 2rem;
+    margin-top: 1rem;
 
     // Tablet and mobile, below 1024px.
     @include media(0, tablet) {
-        margin-top: 4rem;
+        margin-top: 2rem;
     }
 }
 
