@@ -7,8 +7,8 @@
             "label": "Text",
             "name": "text",
             "aria-label": "",
-            "type": "textarea",
-            "instructions": "",
+            "type": "wysiwyg",
+            "instructions": "Select words and use Bold to emphasise them.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -17,10 +17,32 @@
                 "id": ""
             },
             "default_value": "",
-            "placeholder": "",
-            "maxlength": "",
-            "rows": "",
-            "new_lines": ""
+            "allow_in_bindings": 0,
+            "tabs": "visual",
+            "toolbar": "basic",
+            "media_upload": 0,
+            "delay": 0
+        },
+        {
+            "key": "field_f66d08f8showbtn",
+            "label": "Show button",
+            "name": "show_button",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Toggle to show or hide the call-to-action button.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 1,
+            "allow_in_bindings": 0,
+            "ui": 1,
+            "ui_on_text": "Yes",
+            "ui_off_text": "No"
         },
         {
             "key": "field_86356cc01ac95",
@@ -30,13 +52,22 @@
             "type": "link",
             "instructions": "",
             "required": 0,
-            "conditional_logic": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_f66d08f8showbtn",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
             "wrapper": {
                 "width": "",
                 "class": "",
                 "id": ""
             },
-            "return_format": "array"
+            "return_format": "array",
+            "allow_in_bindings": 0
         }
     ],
     "location": [
@@ -57,5 +88,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1786400000
+    "modified": 1796142197
 }

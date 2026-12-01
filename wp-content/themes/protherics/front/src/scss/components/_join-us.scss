@@ -1,27 +1,32 @@
 $join-us-pill-padding-y: 4rem;
 $join-us-pill-padding-x: 9rem;
-$join-us-pill-padding-y-mobile: 4.8rem;
-$join-us-pill-padding-x-mobile: 4.5rem;
+$join-us-pill-padding-y-mobile: 1rem;
+$join-us-pill-padding-x-mobile: 2rem;
 $join-us-content-gap: 4rem;
-$join-us-content-gap-mobile: 3.5rem;
+$join-us-content-gap-mobile: 1.6rem;
+$join-us-pill-max-width: 128rem;
+$join-us-inner-padding-x: 1.7rem;
+$join-us-inner-max-width: $join-us-pill-max-width + ($join-us-inner-padding-x * 2);
 
 .c-join-us__inner.l-inner {
-	@include media(0, tablet) {
-		padding-inline: 0;
+	@include media(tablet) {
+		max-width: $join-us-inner-max-width;
 	}
 }
 
 .c-join-us__pill {
 	width: 100%;
 	padding: $join-us-pill-padding-y-mobile $join-us-pill-padding-x-mobile;
-	background-color: color(grey-2);
+	color: color(white-1);
+	background: linear-gradient(90deg, #702A99 0%, #BB46FF 100%);
 
 	@include media(0, tablet) {
 		display: flex;
 		flex-direction: column;
-		align-items: stretch;
+		align-items: flex-start;
 		gap: $join-us-content-gap-mobile;
-		border-radius: 0;
+		overflow: hidden;
+		border-radius: border-radius(content);
 	}
 
 	@include media(tablet) {
@@ -37,17 +42,22 @@ $join-us-content-gap-mobile: 3.5rem;
 .c-join-us__text {
 	margin: 0;
 	font-family: font(main);
-	font-weight: font-weight(bold);
+	font-weight: font-weight(normal);
 	@include typo-style(h4);
 	letter-spacing: 0;
-	color: color(purple-1);
-
-	@include media(0, tablet) {
-		text-align: center;
-	}
+	color: color(white-1);
 
 	@include media(tablet) {
 		flex: 1 1 auto;
+	}
+
+	p {
+		margin: 0;
+	}
+
+	strong,
+	b {
+		font-weight: font-weight(bold);
 	}
 }
 
@@ -55,11 +65,13 @@ $join-us-content-gap-mobile: 3.5rem;
 	@include media(tablet) {
 		flex-shrink: 0;
 	}
+}
 
-	@include media(0, tablet) {
-		.c-btn {
-			width: 100%;
-			justify-content: center;
-		}
+.c-join-us__link.c-btn--primary {
+	background-color: color(dark-purple-1);
+
+	&:hover,
+	&:focus {
+		background-color: color(purple-1);
 	}
 }
