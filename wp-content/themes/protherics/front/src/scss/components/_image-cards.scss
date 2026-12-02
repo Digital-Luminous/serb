@@ -1,0 +1,107 @@
+$image-cards-row-gap: 2.4rem;
+$image-cards-column-gap: 1.6rem;
+$image-cards-media-height-mobile: 28rem;
+$image-cards-media-height-desktop: 30rem;
+$image-cards-body-padding: 2rem 1.6rem 1.6rem;
+$image-cards-title-margin-bottom: 1rem;
+$image-cards-placeholder-color: #D9D9D9;
+$image-cards-body-bg-color: #F3EFEC;
+
+// Grid: 1 column on mobile, 2 from tablet-small (768px), 3 from tablet (1024px).
+// Cards in the same row share the height of the tallest card (grid stretch).
+.c-image-cards {
+	@include list-reset();
+
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: $image-cards-row-gap $image-cards-column-gap;
+	width: 100%;
+
+	@include media(mobile, tablet) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	@include media(tablet) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+.c-image-cards__item {
+	height: 100%;
+}
+
+.c-image-cards__card {
+	display: flex;
+	flex-direction: column;
+
+	height: 100%;
+	overflow: hidden;
+
+	border-radius: border-radius(content);
+	background: color(white-1);
+}
+
+// Fixed media height keeps every card in a row the same size, whatever the photo.
+.c-image-cards__media {
+	position: relative;
+
+	flex-shrink: 0;
+	width: 100%;
+	height: $image-cards-media-height-mobile;
+	margin: 0;
+
+	@include media(tablet) {
+		height: $image-cards-media-height-desktop;
+	}
+}
+
+.c-image-cards__image {
+	position: absolute;
+	top: 0;
+	left: 0;
+
+	@include image-full();
+}
+
+// Keeps the same height as a photo card, so the row stays even.
+.c-image-cards__media--placeholder {
+	background: $image-cards-placeholder-color;
+}
+
+// The body takes the remaining height, so the copy starts at the same place in each card.
+.c-image-cards__body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+
+	padding: $image-cards-body-padding;
+	// Same flat colour as the top of the image. With a lot of text the body gets taller than the
+	// image, and this fills the space above it so no edge shows.
+	background-color: $image-cards-body-bg-color;
+	background-image: url('../images/image-cards-body-bg.png');
+	background-position: 60% bottom;
+	background-size: 120%;
+	background-repeat: no-repeat;
+}
+
+.c-image-cards__title {
+	margin: 0 0 $image-cards-title-margin-bottom;
+	font-family: font(main);
+	font-weight: font-weight(bold);
+	@include typo-style(h5);
+	letter-spacing: 0;
+	color: color(purple-1);
+}
+
+.c-image-cards__text {
+	font-family: font(main);
+	font-weight: font-weight(normal);
+	@include typo-style(body);
+	letter-spacing: 0;
+	color: color(black-2);
+
+	p {
+		margin: 0;
+		color: inherit;
+	}
+}

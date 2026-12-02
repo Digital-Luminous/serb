@@ -8,42 +8,34 @@
 
 <section class="l-section s-regular-bottom">
 	<div class="l-inner">
-		<div class="c-teasers">
-			<ul class="c-teasers-list">
-				<?php foreach ( $items as $item ) :
-					$image = isset( $item['image'] ) && is_array( $item['image'] ) ? $item['image'] : null;
-					$title = isset( $item['title'] ) ? $item['title'] : '';
-					$text  = isset( $item['text'] ) ? $item['text'] : '';
-					?>
-					<li class="c-teasers-list__item ui-bg--grey-1-50">
-						<article class="c-news-box c-news-box--tall">
-							<?php if ( ! empty( $image['url'] ) ) : ?>
-								<div class="c-news-box__header">
-									<div class="c-news-box__media">
-										<figure class="c-news-box__figure">
-											<img class="c-news-box__image" src="<?php echo esc_url( $image['url'] ); ?>" alt="<?php echo esc_attr( $image['alt'] ?? '' ); ?>">
-										</figure>
-									</div>
-								</div>
-							<?php endif; ?>
+		<ul class="c-image-cards">
+			<?php foreach ( $items as $item ) :
+				$image = isset( $item['image'] ) && is_array( $item['image'] ) ? $item['image'] : null;
+				$title = isset( $item['title'] ) ? $item['title'] : '';
+				$text  = isset( $item['text'] ) ? $item['text'] : '';
+				?>
+				<li class="c-image-cards__item">
+					<article class="c-image-cards__card">
+						<?php if ( ! empty( $image['url'] ) ) : ?>
+							<figure class="c-image-cards__media">
+								<img class="c-image-cards__image" src="<?php echo esc_url( $image['url'] ); ?>" alt="<?php echo esc_attr( $image['alt'] ?? '' ); ?>">
+							</figure>
+						<?php else : ?>
+							<div class="c-image-cards__media c-image-cards__media--placeholder" aria-hidden="true"></div>
+						<?php endif; ?>
 
+						<div class="c-image-cards__body">
 							<?php if ( $title ) : ?>
-								<div class="c-news-box__title t-h5 ui-color--purple-1 ui-font-weight--semibold">
-									<?php echo esc_html( $title ); ?>
-								</div>
+								<h3 class="c-image-cards__title"><?php echo esc_html( $title ); ?></h3>
 							<?php endif; ?>
 
 							<?php if ( $text ) : ?>
-								<div class="c-news-box__text t-body ui-color--black-2">
-									<div class="c-cms-content">
-										<?php echo $text; ?>
-									</div>
-								</div>
+								<div class="c-image-cards__text"><?php echo $text; ?></div>
 							<?php endif; ?>
-						</article>
-					</li>
-				<?php endforeach; ?>
-			</ul>
-		</div>
+						</div>
+					</article>
+				</li>
+			<?php endforeach; ?>
+		</ul>
 	</div>
 </section>

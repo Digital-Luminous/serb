@@ -9011,6 +9011,113 @@ svg {
   opacity: 0.7;
 }
 
+.c-image-cards {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.4rem 1.6rem;
+  width: 100%;
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .c-image-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .c-image-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.c-image-cards__item {
+  height: 100%;
+}
+
+.c-image-cards__card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #FFF;
+}
+
+.c-image-cards__media {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  height: 28rem;
+  margin: 0;
+}
+@media (min-width: 1024px) {
+  .c-image-cards__media {
+    height: 30rem;
+  }
+}
+
+.c-image-cards__image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+
+.c-image-cards__media--placeholder {
+  background: #D9D9D9;
+}
+
+.c-image-cards__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding: 2rem 1.6rem 1.6rem;
+  background-color: #F3EFEC;
+  background-image: url("../images/image-cards-body-bg.png");
+  background-position: 60% bottom;
+  background-size: 120%;
+  background-repeat: no-repeat;
+}
+
+.c-image-cards__title {
+  margin: 0 0 1rem;
+  font-family: Montserrat, sans-serif;
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 2.4rem;
+  letter-spacing: 0;
+  color: #54178E;
+}
+@media (min-width: 1024px) {
+  .c-image-cards__title {
+    font-size: 2.2rem;
+    line-height: 2.8rem;
+  }
+}
+
+.c-image-cards__text {
+  font-family: Montserrat, sans-serif;
+  font-weight: 400;
+  font-size: 1.6rem;
+  line-height: 2rem;
+  letter-spacing: 0;
+  color: #282828;
+}
+@media (min-width: 1024px) {
+  .c-image-cards__text {
+    font-size: 1.8rem;
+    line-height: 2.4rem;
+  }
+}
+.c-image-cards__text p {
+  margin: 0;
+  color: inherit;
+}
+
 .c-locations-list__item,
 .c-team-member,
 .c-timeline-box__content,
