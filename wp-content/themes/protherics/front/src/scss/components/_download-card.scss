@@ -1,0 +1,70 @@
+// Download card (Two columns block, "Download" layout).
+// Beige card, 16px radius, 8px padding. Image is 180px wide with an 8px radius.
+// Stacked (image above text) below tablet (1024px); image and text side by side from tablet up.
+.c-download-card {
+    display: flex;
+    flex-direction: column;
+
+    height: 100%;
+    padding: .8rem;
+    border-radius: 1.6rem;
+    background-color: color(grey-1);
+
+    @include media(tablet) {
+        flex-direction: row-reverse;
+        align-items: center;
+    }
+}
+
+.c-download-card__media {
+    flex-shrink: 0;
+
+    width: 18rem;
+    max-width: 100%;
+    margin-bottom: 1.6rem;
+
+    @include media(tablet) {
+        margin-bottom: 0;
+    }
+}
+
+.c-download-card__link {
+    display: block;
+}
+
+.c-download-card__image {
+    display: block;
+
+    width: 100%;
+    height: auto;
+    border-radius: .8rem;
+}
+
+// Mobile padding is 16px. From tablet up it is 24px, as in the design.
+.c-download-card__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0 1.6rem;
+
+    font-family: font(main);
+    font-weight: font-weight(normal);
+    @include typo-style(body);
+    letter-spacing: 0;
+    color: color(black-2);
+
+    @include media(tablet) {
+        padding: 0 2.4rem;
+    }
+
+    p {
+        margin: 0;
+    }
+
+    p:not(:last-child) {
+        margin-bottom: 1.6rem;
+    }
+
+    a {
+        text-decoration: underline;
+    }
+}
