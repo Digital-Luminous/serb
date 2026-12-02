@@ -22,3 +22,4 @@ import './modules/video-library';
 import './modules/location-map';
 import './modules/home-carousel';
 import './modules/statistic';
+import './modules/timeline';

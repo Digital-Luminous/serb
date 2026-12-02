@@ -10,10 +10,10 @@
 .c-timeline-box::before {
     position: absolute;
     top: 0;
-    bottom: 0;
     left: 50%;
 
     width: .1rem;
+    height: var(--timeline-spine, 100%);
 
     content: '';
 
@@ -56,6 +56,37 @@
 
 .c-timeline-box__content--purple .c-cms-content * {
     color: color(white-1);
+}
+
+.c-timeline-box .c-cms-content {
+    h1 {
+        @include typo-style(h2);
+    }
+
+    h2 {
+        @include typo-style(h3);
+    }
+
+    h3 {
+        @include typo-style(h4);
+    }
+
+    h4 {
+        @include typo-style(h5);
+    }
+
+    h5 {
+        @include typo-style(h6);
+    }
+
+    h6 {
+        @include typo-style(h7);
+    }
+
+    p,
+    li {
+        @include typo-style(body-small);
+    }
 }
 
 .c-timeline-box .c-cms-content p:not(:last-child) {
