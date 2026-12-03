@@ -1,0 +1,95 @@
+.c-accordion-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3.2rem;
+
+    @include media(tablet) {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 4rem;
+    }
+}
+
+// Top rule and spacing only when the left column has content.
+.c-accordion-text--has-intro {
+    padding-top: 2rem;
+
+    border-top: .1rem solid color(mauve-1);
+}
+
+.c-accordion-text__intro {
+    width: 100%;
+    min-width: 0;
+
+    @include media(tablet) {
+        flex: 0 0 38rem;
+        max-width: 38rem;
+    }
+}
+
+.c-accordion-text__title {
+    margin-bottom: .8rem;
+
+    font-family: font(main);
+    font-weight: font-weight(bold);
+    @include typo-style(h2);
+    letter-spacing: 0;
+
+    color: color(purple-1);
+}
+
+.c-accordion-text__text {
+    margin-bottom: 1.6rem;
+
+    font-family: font(main);
+    font-weight: font-weight(normal);
+    @include typo-style(body);
+    letter-spacing: 0;
+
+    color: color(black-1);
+
+    p {
+        margin: 0;
+
+        font-weight: font-weight(normal);
+        @include typo-style(body);
+        letter-spacing: 0;
+
+        color: color(black-1);
+    }
+
+    p:not(:last-child) {
+        margin-bottom: 1.6rem;
+    }
+}
+
+.c-accordion-text__figure {
+    margin: 0;
+}
+
+.c-accordion-text__image {
+    display: block;
+
+    width: 100%;
+    max-width: 38rem;
+    height: auto;
+    aspect-ratio: 380 / 240;
+
+    object-fit: cover;
+
+    border-radius: border-radius(content);
+}
+
+.c-accordion-text__accordion {
+    width: 100%;
+    min-width: 0;
+
+    @include media(tablet) {
+        flex: 1 1 auto;
+        max-width: 67.8rem;
+        margin-left: auto;
+
+        margin-top: 4rem;
+    }
+}
