@@ -59,7 +59,7 @@
             "layout": "block",
             "pagination": 0,
             "min": 0,
-            "max": 0,
+            "max": 3,
             "collapsed": "field_6a45c2e1f9b15",
             "button_label": "Add item",
             "rows_per_page": 20,
@@ -153,5 +153,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796137200
+    "modified": 1796292266
 }

@@ -35,6 +35,7 @@
 		<div class="c-our-values-icons__diagram">
 			<div class="c-our-values-icons__fan">
 				<div class="c-our-values-icons__stage">
+					<?php if ( ! is_admin() ) : // Decorative diagram: front end only, the CMS preview is unstyled so it would render black. ?>
 					<svg class="c-our-values-icons__shapes" viewBox="0 0 1000 510" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMax meet">
 						<!--
 							Adjacent 60deg annular sectors. Center 500,500; outer r=490; inner r=130.
@@ -51,6 +52,7 @@
 							<line x1="565" y1="387.4" x2="745" y2="75.6"/>
 						</g>
 					</svg>
+					<?php endif; ?>
 
 					<?php if ( $diagram_items ) : ?>
 						<div class="c-our-values-icons__segments">
