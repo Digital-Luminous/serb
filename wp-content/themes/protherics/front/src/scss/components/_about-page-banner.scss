@@ -20,6 +20,12 @@
 		display: flex;
 		flex-direction: column-reverse;
 	}
+
+}
+
+// Keep top-of-page banners aligned with pages that show breadcrumbs (.l-breadcrumbs ≈ 6rem).
+.l-main > .c-about-page-banner--no-breadcrumbs:first-child {
+	padding-top: 6rem;
 }
 
 .c-about-page-banner__inner {
@@ -56,9 +62,14 @@
 	}
 
 	@include media(0, mobile) {
+		position: relative;
+		z-index: 2;
 		width: 100%;
 		max-width: 100%;
+		// Pull content up so the lozenge overlaps the image.
+		margin-top: -7.2rem;
 		padding: 0 1.7rem;
+		background-color: color(white-1);
 	}
 }
 
@@ -149,7 +160,8 @@
 		max-width: none;
 		height: 510px;
 		display: block;
-		margin-bottom: 7.2rem;
+		// Space for the content overlap is handled by content margin-top.
+		margin-bottom: 0;
 		padding: 0;
 		overflow: hidden;
 	}

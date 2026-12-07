@@ -1238,6 +1238,10 @@ svg {
   position: relative;
 }
 
+.l-main > .l-hero-text--no-breadcrumbs:first-child {
+  padding-top: 6rem;
+}
+
 .l-hero-news {
   position: relative;
 }
@@ -6606,6 +6610,10 @@ svg {
   }
 }
 
+.l-main > .c-about-page-banner--no-breadcrumbs:first-child {
+  padding-top: 6rem;
+}
+
 @media (min-width: 768px) {
   .c-about-page-banner__inner {
     position: relative;
@@ -6643,9 +6651,13 @@ svg {
 }
 @media (min-width: 0) and (max-width: 767px) {
   .c-about-page-banner__content {
+    position: relative;
+    z-index: 2;
     width: 100%;
     max-width: 100%;
+    margin-top: -7.2rem;
     padding: 0 1.7rem;
+    background-color: #FFF;
   }
 }
 
@@ -6764,7 +6776,7 @@ svg {
     max-width: none;
     height: 510px;
     display: block;
-    margin-bottom: 7.2rem;
+    margin-bottom: 0;
     padding: 0;
     overflow: hidden;
   }
