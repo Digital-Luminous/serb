@@ -61,16 +61,18 @@
 
 	<?php if ( $has_image ) : ?>
 		<div class="c-hero-banner__media">
-			<picture class="c-hero-banner__picture">
-				<?php if ( $has_mobile_image ) : ?>
-					<source srcset="<?php echo esc_url( $mobile_background_image['url'] ); ?>" media="(max-width: 767px)">
-				<?php endif; ?>
-				<img
-					class="c-hero-banner__image"
-					src="<?php echo esc_url( $background_image['url'] ); ?>"
-					alt="<?php echo esc_attr( $background_image['alt'] ); ?>"
-				>
-			</picture>
+			<div class="c-hero-banner__media-frame">
+				<picture class="c-hero-banner__picture">
+					<?php if ( $has_mobile_image ) : ?>
+						<source srcset="<?php echo esc_url( $mobile_background_image['url'] ); ?>" media="(max-width: 767px)">
+					<?php endif; ?>
+					<img
+						class="c-hero-banner__image"
+						src="<?php echo esc_url( $background_image['url'] ); ?>"
+						alt="<?php echo esc_attr( $background_image['alt'] ); ?>"
+					>
+				</picture>
+			</div>
 		</div>
 	<?php endif; ?>
 </section>
