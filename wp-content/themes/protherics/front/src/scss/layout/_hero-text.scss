@@ -3,6 +3,9 @@
 }
 
 // Keep top-of-page sub-heros aligned with pages that show breadcrumbs (.l-breadcrumbs ≈ 6rem).
+// Desktop/tablet only — on phone the image stays flush under the header like stage.
 .l-main > .l-hero-text--no-breadcrumbs:first-child {
-    padding-top: 6rem;
+    @include media(mobile) {
+        padding-top: 6rem;
+    }
 }

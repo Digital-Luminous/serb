@@ -24,8 +24,11 @@
 }
 
 // Keep top-of-page banners aligned with pages that show breadcrumbs (.l-breadcrumbs ≈ 6rem).
+// Desktop/tablet only — on phone the image stays flush under the header like stage.
 .l-main > .c-about-page-banner--no-breadcrumbs:first-child {
-	padding-top: 6rem;
+	@include media(mobile) {
+		padding-top: 6rem;
+	}
 }
 
 .c-about-page-banner__inner {
@@ -66,10 +69,7 @@
 		z-index: 2;
 		width: 100%;
 		max-width: 100%;
-		// Pull content up so the lozenge overlaps the image.
-		margin-top: -7.2rem;
 		padding: 0 1.7rem;
-		background-color: color(white-1);
 	}
 }
 
@@ -86,6 +86,13 @@
 	color: #F5F2EF;
 	background-color: color(purple-1);
 	overflow-wrap: anywhere;
+
+	// Phone: pull only the lozenge over the image (same idea as .c-hero-text / Leadership).
+	@include media(0, mobile) {
+		position: relative;
+		z-index: 3;
+		margin-top: -3.2rem;
+	}
 
 	@include media(mobile) {
 		margin-bottom: 3.2rem;

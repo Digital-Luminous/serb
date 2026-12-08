@@ -1238,8 +1238,10 @@ svg {
   position: relative;
 }
 
-.l-main > .l-hero-text--no-breadcrumbs:first-child {
-  padding-top: 6rem;
+@media (min-width: 768px) {
+  .l-main > .l-hero-text--no-breadcrumbs:first-child {
+    padding-top: 6rem;
+  }
 }
 
 .l-hero-news {
@@ -6610,8 +6612,10 @@ svg {
   }
 }
 
-.l-main > .c-about-page-banner--no-breadcrumbs:first-child {
-  padding-top: 6rem;
+@media (min-width: 768px) {
+  .l-main > .c-about-page-banner--no-breadcrumbs:first-child {
+    padding-top: 6rem;
+  }
 }
 
 @media (min-width: 768px) {
@@ -6655,9 +6659,7 @@ svg {
     z-index: 2;
     width: 100%;
     max-width: 100%;
-    margin-top: -7.2rem;
     padding: 0 1.7rem;
-    background-color: #FFF;
   }
 }
 
@@ -6675,6 +6677,13 @@ svg {
   color: #F5F2EF;
   background-color: #54178E;
   overflow-wrap: anywhere;
+}
+@media (min-width: 0) and (max-width: 767px) {
+  .c-about-page-banner__title {
+    position: relative;
+    z-index: 3;
+    margin-top: -3.2rem;
+  }
 }
 @media (min-width: 768px) {
   .c-about-page-banner__title {
