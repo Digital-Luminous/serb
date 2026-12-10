@@ -1,6 +1,6 @@
-// Title inside CMS content: beat the `.c-cms-content h5` element rule so the H1 style applies
+// Title inside CMS content: beat the `.c-cms-content` heading rules so the H2 style applies
 .c-cms-content .c-text__title {
-    @include typo-style(h1);
+    @include typo-style(h2);
 }
 
 .c-text__title:not(:last-child) {

@@ -10,7 +10,7 @@
 	<div class="l-inner">
 		<div class="c-text">
 			<?php if ( $title ) : ?>
-				<h2 class="c-text__title t-h1 ui-color--purple-1 ui-font-weight--bold">
+				<h2 class="c-text__title t-h2 ui-color--purple-1 ui-font-weight--bold">
 					<?php echo $title; ?>
 				</h2>
 			<?php endif; ?>

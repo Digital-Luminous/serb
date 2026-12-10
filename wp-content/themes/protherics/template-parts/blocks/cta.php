@@ -9,7 +9,7 @@
 		<div class="c-cta-text">
 			<div class="c-cta-text__content">
 				<?php if ( $title ) : ?>
-					<h4 class="c-cta-text__heading t-h1 ui-font-weight--bold ui-color--purple-1">
+					<h4 class="c-cta-text__heading t-h2 ui-font-weight--bold ui-color--purple-1">
 						<?php echo $title; ?>
 					</h4>
 				<?php endif; ?>
