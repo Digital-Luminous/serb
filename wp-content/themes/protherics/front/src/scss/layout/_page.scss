@@ -3,15 +3,10 @@
     flex-direction: column;
 
     min-height: 100vh;
-    padding-top: 10.2rem;
-
-    @include media(tablet) {
-        padding-top: 10.5rem;
-    }
-
-	@include media (0, tablet) {
-		padding-top: 14rem;
-	}
+    // Match fixed .l-header height so all modules (incl. breadcrumbs) start
+    // at the header bottom with no overlap — homepage included.
+    padding-top: 15.5rem;
+    background-color: color(white-1);
 }
 
 .l-body.is-privacy .l-page,
@@ -20,29 +15,5 @@
 
     @include media(mobile) {
         padding-top: 24rem;
-    }
-}
-
-.l-body.home:not(.veriton) .l-page {
-        @include media(desktop-small) {
-            position: relative;
-
-            padding-top: 0;
-        }
-}
-
-.l-body.home .l-page::before {
-    @include media(desktop-small) {
-        position: absolute;
-        z-index: z-index(base);
-        top: 0;
-        right: 0;
-        left: 0;
-
-        height: 15.5rem;
-
-        content: '';
-
-        background-color: color(white-1);
     }
 }

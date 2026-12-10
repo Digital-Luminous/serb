@@ -7,6 +7,8 @@
 
     height: 15.5rem;
     overflow: visible;
+    // Solid so page modules never show through the header.
+    background-color: color(white-1);
 }
 
 .l-header .l-inner {
