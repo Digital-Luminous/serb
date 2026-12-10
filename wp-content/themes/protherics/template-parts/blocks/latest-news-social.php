@@ -36,7 +36,6 @@
 									$post_id = get_the_ID();
 									$post_date = get_the_date( 'd F Y', $post_id );
 									$post_title = get_the_title();
-									$post_excerpt = get_the_excerpt( $post_id );
 									$post_url = get_the_permalink( $post_id );
 								?>
 								<li class="c-news-list__item swiper-slide">
@@ -46,9 +45,6 @@
 										</div>
 										<div class="c-news-box__title t-h5 ui-color--purple-1 ui-font-weight--semibold">
 											<?php echo $post_title; ?>
-										</div>
-										<div class="c-news-box__text t-body ui-color--black-2">
-											<?php echo $post_excerpt; ?>
 										</div>
 										<div class="c-news-box__actions">
 											<a class="c-btn c-btn--secondary c-btn--arrowed" href="<?php echo esc_url( $post_url ); ?>">
