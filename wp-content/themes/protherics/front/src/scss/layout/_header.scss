@@ -6,6 +6,9 @@
     left: 0;
 
     height: 15.5rem;
+    overflow: visible;
+    // Solid so page modules never show through the header.
+    background-color: color(white-1);
 }
 
 .l-header .l-inner {
@@ -13,7 +16,7 @@
 }
 
 .l-header.is-open {
-    background-color: color(purple-1);
+    background-color: color(white-1);
 }
 
 body.is-modal-open .l-header {

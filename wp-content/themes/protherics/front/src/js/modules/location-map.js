@@ -2,6 +2,7 @@ const selector = {
   section: '.l-location-map',
   map: '.js-location-map',
   data: '.js-location-map-data',
+  reset: '.js-location-map-reset',
 };
 
 // Global callback name, must match the callback parameter in the template.
@@ -17,13 +18,6 @@ const config = {
   // Pin hover lift, in pixels and ms.
   hoverLift: 4,
   hoverDuration: 200,
-  // Pins closer than this on screen collapse into one pin.
-  clusterRadius: 36,
-  // A cluster click can come in closer than a continent so the pins separate.
-  maxClusterZoom: 16,
-  // At that zoom, pins that still overlap (same spot) fan out on a circle, in pixels.
-  spreadMinRadius: 28,
-  spreadPerPin: 8,
   // Never closer than a continent, even on a large map.
   maxContinentZoom: 5,
   minContinentZoom: 2,
@@ -32,9 +26,6 @@ const config = {
   continuousPerZoom: 350,
   continuousMax: 2200,
 };
-
-// The plain purple pin, used when a pin type has no uploaded icon.
-const defaultPinSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="40" viewBox="0 0 32 40" fill="none"><path d="M16 0C7.16344 0 0 7.16344 0 16C0 20.2482 1.65563 24.1097 4.35685 26.9745L16 40L27.6431 26.9745C30.3444 24.1097 32 20.2482 32 16C32 7.16344 24.8366 0 16 0Z" fill="#54178E"/></svg>';
 
 // Running camera animations, one per map.
 const animations = new WeakMap();
@@ -118,15 +109,6 @@ const LocationMap = {
     marker.set('liftFrame', requestAnimationFrame(step));
   },
 
-  dropMarker(marker) {
-    cancelAnimationFrame(marker.get('liftFrame'));
-
-    const icon = marker.getIcon();
-    if (!icon || typeof icon === 'string' || !icon.anchor || icon.anchor.y === config.iconHeight) return;
-
-    marker.setIcon({ ...icon, anchor: new google.maps.Point(icon.anchor.x, config.iconHeight) });
-  },
-
   bindLift(marker) {
     marker.addListener('mouseover', () => LocationMap.liftMarker(marker, true));
     marker.addListener('mouseout', () => LocationMap.liftMarker(marker, false));
@@ -138,53 +120,6 @@ const LocationMap = {
     );
   },
 
-  // Same uploaded pin, with a plus drawn in the head, for a cluster of that type.
-  loadClusterArtwork(pins) {
-    const fallback = defaultPinSvg;
-
-    return Promise.all(
-      pins.map((pin) => {
-        if (!pin.icon) return [pin.id, LocationMap.withPlus(fallback)];
-
-        return fetch(pin.icon)
-          .then((response) => response.text())
-          .then((svg) => [pin.id, LocationMap.withPlus(svg)])
-          .catch(() => [pin.id, LocationMap.withPlus(fallback)]);
-      })
-    ).then((entries) => Object.fromEntries(entries));
-  },
-
-  withPlus(svg) {
-    const source = svg.replace(/<\?xml[^>]*>/, '').trim();
-    const box = source.match(/viewBox="([\d.\s-]+)"/);
-    const parts = box ? box[1].trim().split(/\s+/).map(Number) : [0, 0, 32, 40];
-    const width = parts[2] || 32;
-    const height = parts[3] || 40;
-    const x = (parts[0] || 0) + width / 2;
-    const y = (parts[1] || 0) + height * 0.4;
-    const arm = Math.min(width, height) * 0.28;
-    const thickness = arm * 0.25;
-    const plus = `<path fill="#ffffff" d="M${x - thickness / 2} ${y - arm}h${thickness}v${arm * 2}h${-thickness}zM${x - arm} ${y - thickness / 2}h${arm * 2}v${thickness}h${-arm * 2}z"/>`;
-
-    return source.replace('</svg>', `${plus}</svg>`);
-  },
-
-  clusterIcon(artwork, pinId) {
-    if (!LocationMap.clusterIconCache) LocationMap.clusterIconCache = {};
-    const key = pinId || 'default';
-    if (LocationMap.clusterIconCache[key]) return LocationMap.clusterIconCache[key];
-
-    const svg = (pinId && artwork[pinId]) || LocationMap.withPlus(defaultPinSvg
-    );
-
-    const icon = LocationMap.markerIcon(
-      `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`
-    );
-
-    LocationMap.clusterIconCache[key] = icon;
-    return icon;
-  },
-
   isValidPosition(position) {
     return (
       position.lat >= -90 &&
@@ -192,50 +127,6 @@ const LocationMap = {
       position.lng >= -180 &&
       position.lng <= 180
     );
-  },
-
-  groupByDistance(points, radius) {
-    const parent = points.map((_, index) => index);
-    const find = (index) => {
-      if (parent[index] !== index) parent[index] = find(parent[index]);
-      return parent[index];
-    };
-    const radiusSq = radius * radius;
-
-    for (let i = 0; i < points.length; i += 1) {
-      for (let j = i + 1; j < points.length; j += 1) {
-        // Only pins of the same type cluster together.
-        if (points[i].entry.location.pinId !== points[j].entry.location.pinId) continue;
-
-        const dx = points[i].x - points[j].x;
-        const dy = points[i].y - points[j].y;
-        if (dx * dx + dy * dy <= radiusSq) parent[find(i)] = find(j);
-      }
-    }
-
-    const groups = new Map();
-    points.forEach((point, index) => {
-      const root = find(index);
-      if (!groups.has(root)) groups.set(root, []);
-      groups.get(root).push(point.entry);
-    });
-
-    return [...groups.values()];
-  },
-
-  averagePosition(entries) {
-    const total = entries.reduce(
-      (sum, entry) => ({
-        lat: sum.lat + entry.position.lat,
-        lng: sum.lng + entry.position.lng,
-      }),
-      { lat: 0, lng: 0 }
-    );
-
-    return {
-      lat: total.lat / entries.length,
-      lng: total.lng / entries.length,
-    };
   },
 
   latRad(lat) {
@@ -276,10 +167,6 @@ const LocationMap = {
     );
 
     return Math.max(config.minContinentZoom, Math.min(zoom, config.maxContinentZoom));
-  },
-
-  isAnimating(map) {
-    return animations.has(map);
   },
 
   stopAnimation(map) {
@@ -351,7 +238,6 @@ const LocationMap = {
     const finish = () => {
       animations.delete(map);
       LocationMap.setCamera(map, center, zoom);
-      google.maps.event.trigger(map, 'idle');
       if (done) done();
     };
 
@@ -391,70 +277,10 @@ const LocationMap = {
     }
 
     const targetZoom = LocationMap.zoomForContinent(map, position);
-    // Stay at a closer zoom. Zooming back out would hide this pin inside a cluster.
+    // Stay at a closer zoom if the user already zoomed in past continent level.
     const zoom = Math.max(targetZoom, map.getZoom());
 
     LocationMap.animateCamera(map, position, zoom, done);
-  },
-
-  fitView(map, entries) {
-    const projection = map.getProjection();
-    const points = entries.map((entry) =>
-      projection.fromLatLngToPoint(new google.maps.LatLng(entry.position))
-    );
-    const xs = points.map((point) => point.x);
-    const ys = points.map((point) => point.y);
-    const minX = Math.min(...xs);
-    const maxX = Math.max(...xs);
-    const minY = Math.min(...ys);
-    const maxY = Math.max(...ys);
-
-    const mapEl = map.getDiv();
-    const width = Math.max(mapEl.offsetWidth - config.fitPadding * 2, 1);
-    const height = Math.max(mapEl.offsetHeight - config.fitPadding * 2, 1);
-    // Points are in world units (0 to 256), which cover 256px at zoom 0.
-    const zoomX = maxX > minX ? Math.log(width / (maxX - minX)) / Math.LN2 : Infinity;
-    const zoomY = maxY > minY ? Math.log(height / (maxY - minY)) / Math.LN2 : Infinity;
-    const zoom = Math.floor(Math.min(zoomX, zoomY));
-
-    return {
-      zoom: Number.isFinite(zoom) ? zoom : config.maxClusterZoom,
-      center: projection.fromPointToLatLng(
-        new google.maps.Point((minX + maxX) / 2, (minY + maxY) / 2)
-      ),
-    };
-  },
-
-  focusCluster(map, entries) {
-    if (!map.getProjection()) return;
-
-    const startZoom = map.getZoom() || 0;
-    const view = LocationMap.fitView(map, entries);
-    let zoom = Math.min(view.zoom, config.maxClusterZoom);
-
-    // Always come closer, otherwise the click would look like it did nothing.
-    if (zoom <= startZoom) zoom = Math.min(startZoom + 2, config.maxClusterZoom);
-
-    LocationMap.animateCamera(map, view.center, zoom);
-  },
-
-  // Positions for a stack of pins on a small circle around its centre. Sizes are in screen pixels.
-  fanPositions(projection, scale, group) {
-    const origin = projection.fromLatLngToPoint(
-      new google.maps.LatLng(LocationMap.averagePosition(group))
-    );
-    const radius = Math.max(config.spreadMinRadius, group.length * config.spreadPerPin);
-
-    return group.map((_, index) => {
-      const angle = (2 * Math.PI * index) / group.length - Math.PI / 2;
-
-      return projection.fromPointToLatLng(
-        new google.maps.Point(
-          origin.x + (Math.cos(angle) * radius) / scale,
-          origin.y + (Math.sin(angle) * radius) / scale
-        )
-      );
-    });
   },
 
   createPopup(location, onClose) {
@@ -504,7 +330,7 @@ const LocationMap = {
     return popup;
   },
 
-  initMap(element, data, icons, artwork) {
+  initMap(element, data, icons) {
     const options = {
       center: config.defaultCenter,
       zoom: config.defaultZoom,
@@ -533,12 +359,14 @@ const LocationMap = {
 
     const bounds = new google.maps.LatLngBounds();
     let activeMarker = null;
+    let defaultView = null;
 
-    const entries = data.locations.reduce((list, location) => {
+    data.locations.forEach((location) => {
       const position = { lat: location.latitude, lng: location.longitude };
-      if (!LocationMap.isValidPosition(position)) return list;
+      if (!LocationMap.isValidPosition(position)) return;
 
       const marker = new google.maps.Marker({
+        map,
         position,
         title: location.title || '',
         icon: (location.pinId && icons[location.pinId]) || undefined,
@@ -566,120 +394,46 @@ const LocationMap = {
       });
 
       bounds.extend(position);
-      list.push({ location, position, marker });
-      return list;
-    }, []);
+    });
 
-    const clusterMarkers = [];
-
-    const showMarker = (marker) => {
-      if (marker.getMap() !== map) marker.setMap(map);
-    };
-
-    // A hidden marker gets no mouseout, so drop the lift here or it comes back raised.
-    const hideMarker = (marker) => {
-      LocationMap.dropMarker(marker);
-      if (marker.getMap()) marker.setMap(null);
-    };
-
-    // A fanned-out pin sits off its real spot. Put it back when it is no longer fanned.
-    const restoreMarker = (entry) => {
-      if (!entry.marker.get('fanned')) return;
-
-      entry.marker.setPosition(entry.position);
-      entry.marker.set('fanned', false);
-    };
-
-    const renderClusters = () => {
-      const projection = map.getProjection();
-      // Wait for the glide to finish, otherwise pins swap while the map moves.
-      if (!projection || LocationMap.isAnimating(map)) return;
-
-      const zoom = map.getZoom();
-      const scale = Math.pow(2, zoom);
-      // Zoomed in as far as clusters go, pins that still overlap fan out instead.
-      const fanStacks = zoom >= config.maxClusterZoom - 0.01;
-      const points = entries.map((entry) => {
-        const world = projection.fromLatLngToPoint(new google.maps.LatLng(entry.position));
-        return { entry, x: world.x * scale, y: world.y * scale };
-      });
-      const groups = LocationMap.groupByDistance(points, config.clusterRadius);
-      const visible = new Set();
-      let clusterIndex = 0;
-
-      groups.forEach((group) => {
-        if (group.length < 2) {
-          restoreMarker(group[0]);
-          showMarker(group[0].marker);
-          visible.add(group[0].marker);
-          return;
-        }
-
-        if (fanStacks) {
-          LocationMap.fanPositions(projection, scale, group).forEach((position, index) => {
-            const { marker } = group[index];
-
-            marker.setPosition(position);
-            marker.set('fanned', true);
-            showMarker(marker);
-            visible.add(marker);
-          });
-          return;
-        }
-
-        group.forEach((entry) => {
-          restoreMarker(entry);
-          hideMarker(entry.marker);
-        });
-
-        // Every pin in a group has the same type, so the cluster takes that pin.
-        const pinId = group[0].location.pinId;
-        let clusterMarker = clusterMarkers[clusterIndex];
-
-        if (!clusterMarker) {
-          clusterMarker = new google.maps.Marker({
-            optimized: false,
-            zIndex: 100,
-          });
-          clusterMarker.addListener('click', () => {
-            infoWindow.close();
-            activeMarker = null;
-            LocationMap.focusCluster(map, clusterMarker.get('members'));
-          });
-          LocationMap.bindLift(clusterMarker);
-          clusterMarkers[clusterIndex] = clusterMarker;
-        }
-
-        clusterMarker.setPosition(LocationMap.averagePosition(group));
-        clusterMarker.setTitle(`${group.length} locations`);
-        clusterMarker.set('members', group);
-
-        if (clusterMarker.get('pinId') !== pinId) {
-          clusterMarker.setIcon(LocationMap.clusterIcon(artwork, pinId));
-          clusterMarker.set('pinId', pinId);
-        }
-
-        showMarker(clusterMarker);
-        clusterIndex += 1;
-      });
-
-      clusterMarkers.slice(clusterIndex).forEach(hideMarker);
-
-      if (activeMarker && !visible.has(activeMarker)) {
-        infoWindow.close();
-        activeMarker = null;
-      }
-    };
-
-    map.addListener('idle', renderClusters);
     // Dragging takes over from a running glide.
     map.addListener('dragstart', () => LocationMap.stopAnimation(map));
 
-    if (entries.length > 1) {
+    const locationCount = data.locations.filter((location) =>
+      LocationMap.isValidPosition({ lat: location.latitude, lng: location.longitude })
+    ).length;
+
+    if (locationCount > 1) {
       map.fitBounds(bounds, config.fitPadding);
-    } else if (entries.length === 1) {
-      map.setCenter(entries[0].position);
+    } else if (locationCount === 1) {
+      map.setCenter(bounds.getCenter());
       map.setZoom(config.singleLocationZoom);
+    }
+
+    // Capture the opening view once fitBounds (or the single-pin zoom) has settled.
+    const captureDefault = map.addListener('idle', () => {
+      google.maps.event.removeListener(captureDefault);
+
+      const center = map.getCenter();
+      if (!center) return;
+
+      defaultView = {
+        center: center.toJSON(),
+        zoom: map.getZoom(),
+      };
+    });
+
+    const section = element.closest(selector.section);
+    const resetBtn = section ? section.querySelector(selector.reset) : null;
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        if (!defaultView) return;
+
+        infoWindow.close();
+        activeMarker = null;
+        LocationMap.animateCamera(map, defaultView.center, defaultView.zoom);
+      });
     }
   },
 
@@ -694,9 +448,7 @@ const LocationMap = {
     const pins = data.pins || [];
     const icons = LocationMap.loadIcons(pins);
 
-    LocationMap.loadClusterArtwork(pins).then((artwork) => {
-      LocationMap.initMap(element, data, icons, artwork);
-    });
+    LocationMap.initMap(element, data, icons);
   },
 
   initAll() {

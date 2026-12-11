@@ -69,6 +69,7 @@
     'components/tags',
     'components/accordion-list',
     'components/accordion',
+    'components/accordion-text',
     'components/news',
     'components/news-list',
     'components/news-box',
@@ -108,6 +109,7 @@
     'components/related-list',
     'components/form',
     'components/cms-popup',
+    'components/cms-presets',
     'components/timeline',
     'components/timeline-list',
     'components/timeline-box',
@@ -120,6 +122,7 @@
     'components/image-text-slider',
     'components/home-carousel',
     'components/our-values',
+    'components/our-values-icons',
     'components/statistic',
     'components/join-us',
     'components/our-strategy',
@@ -127,7 +130,9 @@
     'components/subpage-hero',
     'components/quote-carousel',
     'components/video-library',
-    'components/location-map';
+    'components/location-map',
+    'components/image-cards',
+    'components/download-card';
 
 // Content radius
 @import 'base/content-radius';

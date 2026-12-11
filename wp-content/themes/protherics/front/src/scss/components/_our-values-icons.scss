@@ -1,0 +1,421 @@
+$our-values-icons-icon-size: 4.8rem;
+$our-values-icons-base-height: 1rem;
+$our-values-icons-edge-height: 4.2rem;
+$our-values-icons-card-gap: 1.2rem;
+$our-values-icons-card-padding: 2rem;
+$our-values-icons-diagram-margin-bottom-mobile: 2.4rem;
+$our-values-icons-cards-margin-top: 2.4rem;
+
+.c-our-values-icons__inner {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+}
+
+.c-our-values-icons__diagram {
+	width: 100%;
+	margin: 0 auto $our-values-icons-diagram-margin-bottom-mobile;
+
+	@include media(tablet) {
+		margin-bottom: 0;
+		max-width: 108rem;
+	}
+}
+
+.c-our-values-icons__fan {
+	position: relative;
+	width: 100%;
+	max-width: 42rem;
+	margin: 0 auto;
+
+	@include media(tablet) {
+		max-width: none;
+		// Room for the hub, which is centred on the semicircle baseline
+		padding-bottom: 16%;
+	}
+}
+
+// Matches SVG viewBox 1000 x 510 (~2:1)
+.c-our-values-icons__stage {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 1000 / 510;
+	overflow: visible;
+}
+
+.c-our-values-icons__shapes {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	pointer-events: none;
+}
+
+.c-our-values-icons__shape--1 {
+	fill: color(dark-mauve-1);
+}
+
+.c-our-values-icons__shape--2 {
+	fill: color(dark-pink-1);
+}
+
+.c-our-values-icons__shape--3 {
+	fill: color(dark-orange-1);
+}
+
+.c-our-values-icons__shadow {
+	fill: rgba(color(black-1), 0.18);
+	pointer-events: none;
+}
+
+.c-our-values-icons__segments {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	pointer-events: none;
+}
+
+.c-our-values-icons__segment {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.c-our-values-icons__segment-icon {
+	display: block;
+	flex-shrink: 0;
+	width: $our-values-icons-icon-size;
+	height: $our-values-icons-icon-size;
+	margin-bottom: 1.2rem;
+	object-fit: contain;
+}
+
+.c-our-values-icons__segment-copy {
+	position: absolute;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	box-sizing: border-box;
+	max-width: 25rem;
+	color: color(white-1);
+	text-align: left;
+	pointer-events: auto;
+}
+
+.c-our-values-icons__segment-title {
+	margin: 0 0 0.8rem;
+	font-family: font(main);
+	font-weight: font-weight(bold);
+	@include typo-style(h6);
+	letter-spacing: 0;
+	color: color(white-1);
+}
+
+.c-our-values-icons__segment-text {
+	font-family: font(main);
+	font-weight: font-weight(normal);
+	@include typo-style(body-small);
+	letter-spacing: 0;
+	color: color(white-1);
+
+	p {
+		margin: 0;
+	}
+
+	p:not(:last-child) {
+		margin-bottom: 0.8rem;
+	}
+}
+
+// Mobile / tablet: icons inside arch only; titles, hub and cards stay separate
+@include media(0, tablet) {
+	.c-our-values-icons__segment-title,
+	.c-our-values-icons__segment-text {
+		display: none;
+	}
+
+	.c-our-values-icons__segment-icon {
+		width: 4rem;
+		height: 4rem;
+		margin-bottom: 0;
+	}
+
+	.c-our-values-icons__segment-copy {
+		width: auto;
+	}
+
+	.c-our-values-icons__segment--1 .c-our-values-icons__segment-copy {
+		top: calc(63% + 1rem);
+		left: 21%;
+		transform: translate(-50%, -50%);
+	}
+
+	.c-our-values-icons__segment--2 .c-our-values-icons__segment-copy {
+		top: 32%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+	}
+
+	.c-our-values-icons__segment--3 .c-our-values-icons__segment-copy {
+		top: calc(62% + 1rem);
+		left: 78%;
+		transform: translate(-50%, -50%);
+	}
+
+	.c-our-values-icons__hub,
+	.c-our-values-icons__base {
+		display: none;
+	}
+
+	// Same circle as the wedges: centre (500, 500) in the 1000×510 view, radius 130.
+	.c-our-values-icons__stage::after {
+		content: '';
+		position: absolute;
+		left: 50%;
+		bottom: calc(100% * 10 / 510);
+		z-index: 1;
+		width: 26%;
+		height: calc(100% * 130 / 510);
+		background: color(white-1);
+		border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+		transform: translateX(-50%);
+	}
+
+	.c-our-values-icons__shapes {
+		filter: drop-shadow(0 0.6rem 1.2rem rgba(color(dark-purple-1), 0.2));
+	}
+}
+
+// Desktop: icon + copy inside each wedge; hub centred on the baseline
+@include media(tablet) {
+	.c-our-values-icons__segment-text {
+		width: 25rem;
+	}
+
+	.c-our-values-icons__segment--1 .c-our-values-icons__segment-copy {
+		top: 49%;
+		left: calc(7.4% + 0.5rem);
+		width: 25rem;
+	}
+
+	.c-our-values-icons__segment--2 .c-our-values-icons__segment-copy {
+		top: calc(6% + 3rem);
+		left: 50%;
+		width: 25rem;
+		transform: translateX(-50%);
+	}
+
+	.c-our-values-icons__segment--3 .c-our-values-icons__segment-copy {
+		top: 49%;
+		right: calc(4.4% + 0.5rem);
+		left: auto;
+		width: 25rem;
+	}
+
+	.c-our-values-icons__hub {
+		position: absolute;
+		top: calc(100% - #{$our-values-icons-base-height});
+		left: 50%;
+		z-index: 4;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		width: 30rem;
+		aspect-ratio: 1 / 1;
+		height: auto;
+		padding: 0;
+		text-align: center;
+		background: color(white-1);
+		border-radius: 50%;
+		transform: translate(-50%, -50%);
+
+		// 5px rim, lighter at the top and gray toward the bottom.
+		&::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			z-index: 1;
+			padding: 0.5rem;
+			border-radius: inherit;
+			background: linear-gradient(
+				180deg,
+				#f7f7f7 0%,
+				#ebebeb 32%,
+				#ebebeb 100%
+			);
+			pointer-events: none;
+			-webkit-mask:
+				linear-gradient(#fff 0 0) content-box,
+				linear-gradient(#fff 0 0);
+			-webkit-mask-composite: xor;
+			mask:
+				linear-gradient(#fff 0 0) content-box,
+				linear-gradient(#fff 0 0);
+			mask-composite: exclude;
+		}
+
+		// Shadow stays on the lower half so it does not show above the circle.
+		&::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			border-radius: inherit;
+			box-shadow: 0 1.6rem 2.2rem rgba(color(dark-purple-1), 0.26);
+			clip-path: inset(46% -60% -80% -60%);
+			pointer-events: none;
+		}
+	}
+
+	.c-our-values-icons__hub-content {
+		position: relative;
+		z-index: 2;
+		width: 81%;
+		max-width: 25rem;
+	}
+
+	.c-our-values-icons__base {
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: calc(100% - #{$our-values-icons-base-height});
+		z-index: 3;
+		height: $our-values-icons-edge-height;
+		background: color(white-1);
+
+		// Full width of the fan. Hairline at the ends, deeper through the middle.
+		&::after {
+			content: '';
+			position: absolute;
+			left: 0;
+			right: 0;
+			top: 100%;
+			height: 2.4rem;
+			background: radial-gradient(
+				ellipse 50% 100% at 50% 0%,
+				rgba(color(dark-purple-1), 0.22) 0%,
+				rgba(color(dark-purple-1), 0.14) 55%,
+				rgba(color(dark-purple-1), 0.08) 88%,
+				rgba(color(dark-purple-1), 0.05) 96%,
+				rgba(color(dark-purple-1), 0) 100%
+			);
+			pointer-events: none;
+		}
+	}
+}
+
+.c-our-values-icons__heading {
+	margin: 0;
+	font-family: font(main);
+	font-weight: font-weight(bold);
+	@include typo-style(h5);
+	letter-spacing: 0;
+	text-align: center;
+	color: color(purple-1);
+}
+
+.c-our-values-icons__heading:not(:last-child) {
+	margin-bottom: 0.4rem;
+}
+
+.c-our-values-icons__description {
+	font-family: font(main);
+	font-weight: font-weight(normal);
+	@include typo-style(body-small);
+	letter-spacing: 0;
+	text-align: center;
+	color: color(black-1);
+
+	p {
+		margin: 0;
+	}
+
+	p:not(:last-child) {
+		margin-bottom: 0.8rem;
+	}
+}
+
+.c-our-values-icons__mobile-header {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	max-width: 56rem;
+	margin: 0 auto;
+	text-align: center;
+
+	@include media(tablet) {
+		display: none;
+	}
+}
+
+.c-our-values-icons__cards {
+	display: flex;
+	flex-direction: column;
+	gap: $our-values-icons-card-gap;
+	width: 100%;
+	margin-top: $our-values-icons-cards-margin-top;
+
+	@include media(tablet) {
+		display: none;
+	}
+}
+
+.c-our-values-icons__card {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	padding: $our-values-icons-card-padding;
+	color: color(white-1);
+}
+
+.c-our-values-icons__card--1 {
+	background: color(dark-mauve-1);
+}
+
+.c-our-values-icons__card--2 {
+	background: color(dark-pink-1);
+}
+
+.c-our-values-icons__card--3 {
+	background: color(dark-orange-1);
+}
+
+.c-our-values-icons__card-icon-wrap {
+	display: flex;
+	margin-bottom: 1.2rem;
+}
+
+.c-our-values-icons__card-icon {
+	display: block;
+	width: $our-values-icons-icon-size;
+	height: $our-values-icons-icon-size;
+	object-fit: contain;
+}
+
+.c-our-values-icons__card-title {
+	margin: 0 0 0.5rem;
+	font-family: font(main);
+	font-weight: font-weight(bold);
+	@include typo-style(h6);
+	letter-spacing: 0;
+	color: color(white-1);
+}
+
+.c-our-values-icons__card-text {
+	font-family: font(main);
+	font-weight: font-weight(normal);
+	@include typo-style(body-small);
+	letter-spacing: 0;
+	color: color(white-1);
+
+	p {
+		margin: 0;
+	}
+
+	p:not(:last-child) {
+		margin-bottom: 0.8rem;
+	}
+}

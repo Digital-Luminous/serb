@@ -13,8 +13,8 @@
 }
 
 .c-main-nav-list__item {
-    @include media(0, tablet) {
-        border-bottom: 1px solid color(white-1);
+    @include media(tablet) {
+        position: relative;
     }
 }
 
@@ -22,10 +22,6 @@
     @include media(tablet) {
         margin-right: 2rem;
     }
-}
-
-.c-main-nav-list__title:not(:last-child) {
-    margin-bottom: 1.5rem;
 }
 
 .c-main-nav-list__button {
@@ -36,36 +32,33 @@
     position: relative;
 
     display: inline-flex;
+    align-items: center;
 
     width: 100%;
 
     cursor: pointer;
     white-space: nowrap;
+    color: color(purple-1);
 
     @include media(0, tablet) {
-        align-items: center;
         justify-content: space-between;
 
-        padding: 2.5rem 0;
-    }
-    @include media(tablet) {
-        color: color(purple-1);
+        padding: 10px 0;
+
+        border-bottom: 1px solid #D6D1CA;
+
+        font-family: Montserrat, sans-serif;
+        font-weight: 700;
+        font-size: 16px;
+        line-height: 20px;
+        letter-spacing: 0;
     }
 }
 
-.c-main-nav-list__link::after {
+// Leaf items: underline on desktop
+.c-main-nav-list__item:not(.c-main-nav-list__item--has-children) .c-main-nav-list__link::after {
     @include transition;
 
-    @include media(0, tablet) {
-        display: inline-block;
-
-        height: 2.5rem;
-        margin: .5rem;
-        padding-left: 1rem;
-
-        content: url('../images/icon-arrow-right-white.svg');
-        transform: translateX(-2.2rem);
-    }
     @include media(tablet) {
         position: absolute;
         bottom: -1.6rem;
@@ -85,17 +78,46 @@
     }
 }
 
-.c-main-nav-list__item.is-active .c-main-nav-list__link::after,
-.c-main-nav-list__link:hover::after {
-    transform: translateX(0);
-
+.c-main-nav-list__item:not(.c-main-nav-list__item--has-children).is-active .c-main-nav-list__link::after,
+.c-main-nav-list__item:not(.c-main-nav-list__item--has-children) .c-main-nav-list__link:hover::after {
     @include media(tablet) {
         transform: scaleX(1);
     }
 }
 
-.c-main-nav-list__item.is-open .c-main-nav-list__link::after {
-    transform: scaleX(1);
+// Parents: chevron instead of underline
+.c-main-nav-list__item--has-children .c-main-nav-list__link::after {
+    @include transition;
+
+    display: block;
+    flex-shrink: 0;
+
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-left: .6rem;
+
+    content: '';
+    transition-property: transform;
+    transform: rotate(0deg);
+
+    background: url('../images/icon-chevron-down-dark-purple.svg') no-repeat center / contain;
+
+    @include media(0, tablet) {
+        width: 1.6rem;
+        height: 1.6rem;
+        margin-left: 1rem;
+    }
+}
+
+.c-main-nav-list__item--has-children.is-open .c-main-nav-list__link::after {
+    transform: rotate(180deg);
+}
+
+@include media(tablet) {
+    .c-main-nav-list__item--has-children:hover .c-main-nav-list__link::after,
+    .c-main-nav-list__item--has-children:focus-within .c-main-nav-list__link::after {
+        transform: rotate(180deg);
+    }
 }
 
 .c-main-nav-list__submenu {
@@ -103,57 +125,84 @@
 
     overflow: hidden;
 
-    transition-property: all;
-    transform: scale(1, 0);
-    transform-origin: top left;
-
-    opacity: 0;
+    transition-property: opacity, visibility, transform, max-height;
 
     @include media(0, tablet) {
         max-height: 0;
+        visibility: hidden;
+        opacity: 0;
+
+        // White so 2px gaps between beige children stay visible
+        background-color: color(white-1);
     }
     @include media(tablet) {
-        position: fixed;
-        top: 15.5rem;
-        right: 0;
-        left: 0;
+        position: absolute;
+        z-index: z-index(header);
+        top: 100%;
+        left: 50%;
 
-        padding: 7.1rem 0 8.7rem;
+        width: max-content;
+        min-width: 0;
+        padding-top: 8px; // 10px closer than previous 18px bridge
+        overflow: visible;
 
-        background-color: color(purple-1);
-        background: bottom left url('../images/decor-submenu.png') no-repeat, color(purple-1);
-        background-size: auto 100%;
+        visibility: hidden;
+        opacity: 0;
+        transform: translateX(-50%) translateY(6px);
 
-        background-blend-mode: multiply;
-    }
-}
+        // Transparent top padding bridges the gap for :hover
+        background-color: transparent;
 
-.c-main-nav-list__submenu .l-inner:not(:last-child) {
-    @include media(tablet) {
-        margin-bottom: 3rem;
-    }
-}
+        &::before {
+            position: absolute;
+            top: 1px;
+            left: 50%;
 
-.c-main-nav-list__submenu .c-close-button {
-    display: none;
+            width: 0;
+            height: 0;
 
-    @include media(tablet) {
-        display: flex;
-    }
-}
+            content: '';
+            transform: translateX(-50%);
 
-.c-main-nav-list__submenu .l-inner {
-    @include media(0, tablet) {
-        padding: 0;
+            border-right: .8rem solid transparent;
+            border-bottom: .8rem solid color(nav-dropdown); // #E6E3DF
+            border-left: .8rem solid transparent;
+        }
+
+        .c-main-nav-sublist {
+            // Top/bottom strip keeps first/last hover off the triangle edges
+            padding: 12px 0;
+
+            // Stay within the viewport; scroll when the menu is long
+            max-height: calc(100vh - 15.5rem - 3rem);
+            overflow-x: hidden;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+
+            border-radius: 4px;
+            background-color: color(nav-dropdown); // #E6E3DF
+            box-shadow: 0 .4rem 1.2rem rgba(0, 0, 0, .08);
+        }
     }
 }
 
 .c-main-nav-list__item.is-open .c-main-nav-list__submenu {
-    transform: scale(1);
-
+    visibility: visible;
     opacity: 1;
 
     @include media(0, tablet) {
-        max-height: 100%;
+        max-height: 100rem;
+    }
+    @include media(tablet) {
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+@include media(tablet) {
+    .c-main-nav-list__item--has-children:hover .c-main-nav-list__submenu,
+    .c-main-nav-list__item--has-children:focus-within .c-main-nav-list__submenu {
+        visibility: visible;
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
     }
 }

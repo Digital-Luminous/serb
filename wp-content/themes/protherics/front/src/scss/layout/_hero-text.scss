@@ -1,3 +1,12 @@
 .l-hero-text {
     position: relative;
 }
+
+// Keep top-of-page sub-heros aligned with pages that show breadcrumbs (.l-breadcrumbs ≈ 6rem).
+// Use margin (not padding): media is position:absolute; top:0 and would cover padding.
+// Desktop/tablet only — on phone the image stays flush under the header like stage.
+.l-main > .l-hero-text--no-breadcrumbs:first-child {
+    @include media(mobile) {
+        margin-top: 6rem;
+    }
+}

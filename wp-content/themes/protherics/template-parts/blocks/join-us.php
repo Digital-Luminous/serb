@@ -1,14 +1,16 @@
 <?php
-	$text = get_field( 'text' );
-	$link = get_field( 'link' );
+	$text             = get_field( 'text' );
+	$show_button_raw  = get_field( 'show_button' );
+	// Legacy content (before the toggle existed) should keep showing the button.
+	$show_button      = ( null === $show_button_raw ) ? true : (bool) $show_button_raw;
+	$link             = get_field( 'link' );
 
 	if ( is_string( $text ) ) {
-		$text = preg_replace( '/[\s\x{00A0}\x{2028}\x{2029}\x{200B}]+/u', ' ', $text );
 		$text = trim( $text );
 	}
 
 	$has_text = ! empty( $text );
-	$has_link = ! empty( $link['url'] ) && ! empty( $link['title'] );
+	$has_link = $show_button && ! empty( $link['url'] ) && ! empty( $link['title'] );
 
 	if ( ! $has_text && ! $has_link ) {
 		return;
@@ -19,7 +21,9 @@
 	<div class="c-join-us__inner l-inner">
 		<div class="c-join-us__pill">
 			<?php if ( $has_text ) : ?>
-				<p class="c-join-us__text"><?php echo esc_html( $text ); ?></p>
+				<div class="c-join-us__text">
+					<?php echo wp_kses_post( $text ); ?>
+				</div>
 			<?php endif; ?>
 
 			<?php if ( $has_link ) : ?>

@@ -11,9 +11,10 @@
 
     display: flex;
     justify-content: space-between;
+    align-items: center;
 
     width: 100%;
-    padding: 4.5rem 0;
+    padding-block: 1.2rem;
 
     cursor: pointer;
     text-align: left;
@@ -21,22 +22,32 @@
 
 .c-accordion__heading {
     margin-right: 1.7rem;
+
+    font-family: font(main);
+    font-weight: font-weight(bold);
+    @include typo-style(h6);
+    letter-spacing: 0;
+
+    color: color(purple-1);
 }
 
 .c-accordion__icon {
     @include transition;
 
     flex-shrink: 0;
+    align-self: center;
 
-    margin-right: .5rem;
+    width: 2.8rem;
+    height: 2.8rem;
+    margin-right: 1rem;
 
     transition-property: transform;
 
-    @include media(mobile) {
-        margin-right: 1.7rem;
-    }
+    fill: color(mauve-1);
 
-    align-self: center;
+    path {
+        fill: color(mauve-1);
+    }
 }
 
 .c-accordion__body {
@@ -50,11 +61,32 @@
 }
 
 .c-accordion__content {
-    max-width: 88rem;
-    padding: 0 0 4rem;
+    width: 90%;
+    padding-block: 1.6rem;
 
-    @include media(mobile) {
-        padding-top: 3rem;
+    font-family: font(main);
+    font-weight: font-weight(normal);
+    @include typo-style(body-small);
+    letter-spacing: 0;
+
+    color: color(black-1);
+
+    p,
+    li {
+        font-weight: font-weight(normal);
+        @include typo-style(body-small);
+        letter-spacing: 0;
+
+        color: color(black-1);
+    }
+
+    p {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    p:not(:last-child) {
+        margin-bottom: 1.6rem;
     }
 }
 

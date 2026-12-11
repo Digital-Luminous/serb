@@ -10,10 +10,10 @@
 .c-timeline-box::before {
     position: absolute;
     top: 0;
-    bottom: 0;
     left: 50%;
 
     width: .1rem;
+    height: var(--timeline-spine, 100%);
 
     content: '';
 
@@ -44,8 +44,6 @@
     @include media(0, mobile) {
         padding: 1.5rem;
 
-        font-size: 1rem;
-
         white-space: nowrap;
     }
 }
@@ -60,20 +58,39 @@
     color: color(white-1);
 }
 
+.c-timeline-box .c-cms-content {
+    h1 {
+        @include typo-style(h2);
+    }
+
+    h2 {
+        @include typo-style(h3);
+    }
+
+    h3 {
+        @include typo-style(h4);
+    }
+
+    h4 {
+        @include typo-style(h5);
+    }
+
+    h5 {
+        @include typo-style(h6);
+    }
+
+    h6 {
+        @include typo-style(h7);
+    }
+
+    p,
+    li {
+        @include typo-style(body-small);
+    }
+}
+
 .c-timeline-box .c-cms-content p:not(:last-child) {
     margin-bottom: 2rem;
-}
-
-.c-timeline-box .c-cms-content h5 {
-    @include media(0, mobile) {
-        font-size: 1.8rem;
-    }
-}
-
-.c-timeline-box .c-cms-content p {
-    @include media(0, mobile) {
-        font-size: 1.4rem;
-    }
 }
 
 .c-timeline-box .c-cms-content img {

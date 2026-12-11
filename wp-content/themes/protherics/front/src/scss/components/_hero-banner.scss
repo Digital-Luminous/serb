@@ -7,13 +7,11 @@
 	}
 
 	@include media(desktop-small) {
-		margin-top: 12.5rem;
-		margin-bottom: 52px;
+		margin-bottom: 26px;
 	}
 
-	@include media(mobile, desktop-small) {
-		min-height: 52rem;
-	}
+	// Height is driven by the content (titles + text + padding) rather than a
+	// fixed min-height, so it follows the reduced text and lozenge sizes.
 
 	@include media(0, mobile) {
 		display: grid;
@@ -51,8 +49,9 @@
 	}
 
 	@include media(desktop-small) {
-		padding-top: 128px;
-		padding-bottom: 134px;
+		// Figma: hero is ~540px tall (was ~740px) with the reduced text sizes.
+		padding-top: 116px;
+		padding-bottom: 116px;
 	}
 
 	@include media(0, mobile) {
@@ -101,8 +100,6 @@
 		padding: 0 1.7rem 0;
 		background-color: color(white-1);
 		max-width: none;
-		font-size: font-size(size-18);
-		line-height: 2.6rem;
 		position: relative;
 		z-index: 1;
 	}
@@ -110,8 +107,6 @@
 	@include media(mobile) {
 		margin-top: 2rem;
 		max-width: 44rem;
-		font-size: font-size(size-20);
-		line-height: 3rem;
 	}
 
 	@include media(desktop-small) {
@@ -121,25 +116,11 @@
 
 	&,
 	* {
+		@include typo-style(body);
+
 		font-family: font(main);
 		font-weight: font-weight(normal);
 		letter-spacing: -0.025rem;
-	}
-
-	@include media(0, mobile) {
-		&,
-		* {
-			font-size: font-size(size-18);
-			line-height: 2.6rem;
-		}
-	}
-
-	@include media(mobile) {
-		&,
-		* {
-			font-size: font-size(size-20);
-			line-height: 3rem;
-		}
 	}
 }
 
@@ -149,14 +130,13 @@
 
 	@include media(mobile) {
 		display: block;
-		padding: 1rem 3rem;
+		padding: 10px 40px;
 		margin-bottom: 0.6rem;
 		border-radius: 4050px;
 		font-family: font(main);
 		font-weight: font-weight(bold);
-		font-size: font-size(size-40);
-		line-height: 4.4rem;
-		letter-spacing: 0;
+		@include type-mobile(h1);
+		letter-spacing: -1px;
 		color: color(white-1);
 		background-color: color(purple-1);
 		white-space: nowrap;
@@ -169,10 +149,13 @@
 		}
 	}
 
+	// Tablet keeps the mobile size, desktop size from 1024px
+	@include media($type-desktop-breakpoint) {
+		@include type-values(h1, desktop);
+	}
+
 	@include media(desktop-small) {
-		padding: 2rem 5rem;
-		font-size: font-size(size-52);
-		line-height: 6rem;
+		padding: 10px 40px;
 		margin-bottom: 2.3rem;
 
 		&--line-2 {
@@ -209,13 +192,12 @@
 
 	@include media(0, mobile) {
 		display: inline-block;
-		padding: 1rem 3.8rem;
+		padding: 10px 40px;
 		border-radius: 4050px;
 		font-family: font(main);
 		font-weight: font-weight(bold);
-		font-size: font-size(size-40);
-		line-height: 4.4rem;
-		letter-spacing: 0;
+		@include type-mobile(h1);
+		letter-spacing: -1px;
 		color: color(white-1);
 		background-color: color(purple-1);
 		position: relative;
@@ -273,6 +255,25 @@
 			object-position: center -20%;
 		}
 	}
+}
+
+// Wrapper sized to the photo so the fade stays on the image edge when the
+// media rail is wider than the asset. Pseudo-elements on <picture> do not paint.
+.c-hero-banner__media-frame {
+	position: relative;
+	z-index: 0;
+	height: 100%;
+
+	@include media(mobile) {
+		width: fit-content;
+		max-width: 100%;
+		margin-left: auto;
+	}
+
+	@include media(0, mobile) {
+		width: 100%;
+		height: 100%;
+	}
 
 	&::after {
 		content: '';
@@ -292,16 +293,6 @@
 	display: block;
 	width: 100%;
 	height: 100%;
-
-	@include media(mobile) {
-		display: flex;
-		align-items: center;
-		justify-content: flex-end;
-	}
-
-	@include media(mobile, desktop-small) {
-		align-items: stretch;
-	}
 }
 
 .c-hero-banner__image {
@@ -313,15 +304,19 @@
 	object-fit: cover;
 
 	@include media(mobile) {
-		width: 100%;
-		height: auto;
+		width: auto;
+		height: 100%;
+		max-width: 100%;
 		max-height: none;
 		object-position: right center;
 	}
 
 	@include media(mobile, desktop-small) {
 		min-height: 100%;
-		align-self: stretch;
+		width: 100%;
+		max-width: none;
+		height: 100%;
+		object-fit: cover;
 	}
 
 	@include media(desktop-small) {

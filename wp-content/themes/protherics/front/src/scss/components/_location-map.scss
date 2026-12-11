@@ -1,9 +1,9 @@
 .l-location-map {
-    margin-top: 2rem;
+    margin-top: 1rem;
 
     // Tablet and mobile, below 1024px.
     @include media(0, tablet) {
-        margin-top: 4rem;
+        margin-top: 2rem;
     }
 }
 
@@ -42,11 +42,15 @@
 .c-location-map__legend-label {
     font-family: font(main);
     font-weight: font-weight(bold);
-    font-size: font-size(size-16);
-    line-height: 1;
+    @include typo-style(h7);
+
     letter-spacing: 0;
 
     white-space: nowrap;
+}
+
+.c-location-map__stage {
+    position: relative;
 }
 
 .c-location-map__canvas {
@@ -122,8 +126,8 @@
 
     font-family: font(main);
     font-weight: font-weight(bold);
-    font-size: font-size(size-18);
-    line-height: 1.8rem;
+    @include typo-style(h6);
+
     letter-spacing: 0;
 }
 
@@ -132,8 +136,8 @@
 
     font-family: font(main);
     font-weight: font-weight(normal);
-    font-size: font-size(size-14);
-    line-height: 1.25;
+    @include typo-style(body-small);
+
     letter-spacing: 0;
 
     p {
@@ -155,8 +159,7 @@
     font-family: font(main);
     font-weight: font-weight(bold);
     font-style: normal;
-    font-size: 1.2rem;
-    line-height: 1.2rem;
+    @include typo-style(button);
     letter-spacing: .1rem;
     text-decoration: none;
     text-transform: uppercase;
@@ -201,5 +204,45 @@
     &:hover,
     &:focus {
         opacity: .7;
+    }
+}
+
+.c-location-map__reset {
+    position: absolute;
+    z-index: z-index(base);
+    top: 1.6rem;
+    left: 1.6rem;
+
+    box-shadow: .2rem .2rem .6rem 0 color(dark-grey-1);
+
+    // Mouse clicks leave :focus on the button; keep the grey pressed look for keyboard only.
+    &:focus:not(:focus-visible) {
+        background-color: color(white-1);
+    }
+}
+
+.c-location-map__note {
+    margin: 1.6rem 0 0;
+    padding-left: .7rem;
+
+    font-family: font(main);
+    font-weight: font-weight(normal);
+    @include typo-style(body-small);
+
+    letter-spacing: 0;
+
+    color: color(black-1);
+
+    p {
+        margin: 0;
+
+        font-weight: inherit;
+        font-size: inherit;
+        line-height: inherit;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: underline;
     }
 }

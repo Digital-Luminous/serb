@@ -153,3 +153,51 @@
         flex-direction: row-reverse;
     }
 }
+
+// Equal columns (Two columns block, "Equal columns (50/50)" on).
+// Side by side from mobile (768px) up, stacked below. 20px gap between columns.
+.c-columns.c-columns--equal {
+    gap: 2rem;
+
+    .c-columns__column {
+        width: 100%;
+        margin: 0;
+
+        @include media(mobile) {
+            flex: 1 1 0;
+            width: auto;
+            min-width: 0;
+        }
+    }
+}
+
+// "Text with logo" layout: logo at 100x100 with 20px below it, then the text.
+.c-text-with-logo__logo {
+    display: block;
+
+    width: 10rem;
+    height: 10rem;
+    margin-bottom: 2rem;
+
+    object-fit: contain;
+}
+
+.c-text-with-logo__text {
+    font-family: font(main);
+    font-weight: font-weight(normal);
+    @include typo-style(body);
+    letter-spacing: 0;
+    color: color(black-2);
+
+    p {
+        margin: 0;
+    }
+
+    p:not(:last-child) {
+        margin-bottom: 1.6rem;
+    }
+
+    a {
+        text-decoration: underline;
+    }
+}

@@ -26,13 +26,16 @@
 }
 
 .c-team-member__details {
+    // Title-to-button gap = job mb + details mb.
+    // Mobile (<768): 1rem + 0 = 1rem (was 2rem).
+    // Tablet/desktop (≥768): 1rem + 3rem = 4rem (was 2rem + 6rem).
     @include media(mobile) {
-        margin-bottom: 6rem;
+        margin-bottom: 3rem;
     }
 }
 
 .c-team-member__job {
-    margin-bottom: 2rem;
+    margin-bottom: 1rem;
 }
 
 .c-team-member__action {
@@ -57,4 +60,8 @@
     @include media(mobile) {
         margin-bottom: 0;
     }
+}
+
+.c-team-member--extended .c-team-member__job {
+    margin-bottom: 2rem;
 }

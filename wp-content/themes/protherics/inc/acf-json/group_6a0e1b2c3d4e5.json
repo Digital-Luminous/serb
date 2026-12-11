@@ -160,6 +160,27 @@
                     "parent_repeater": "field_6a1f0a0000021"
                 }
             ]
+        },
+        {
+            "key": "field_6a1f0a0000028",
+            "label": "Note",
+            "name": "map_note",
+            "aria-label": "",
+            "type": "wysiwyg",
+            "instructions": "Optional text shown below the map.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "PLACEHOLDER: Not all location addresses are publicly available.",
+            "allow_in_bindings": 0,
+            "tabs": "all",
+            "toolbar": "basic",
+            "media_upload": 0,
+            "delay": 1
         }
     ],
     "location": [
@@ -180,5 +201,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1795600000
+    "modified": 1765370500
 }

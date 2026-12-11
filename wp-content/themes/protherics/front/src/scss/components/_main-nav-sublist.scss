@@ -1,75 +1,93 @@
 .c-main-nav-sublist {
     @include list-reset;
 
-    @include media(tablet) {
-        display: grid;
-
-        grid-gap: 1rem;
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-.c-main-nav-sublist__item:not(:last-child) {
     @include media(0, tablet) {
-        margin-bottom: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding-top: 8px;
     }
 }
 
-.c-main-nav-sublist__link {
-    @include button;
-
-    position: relative;
-
-    justify-content: space-between;
-
-    width: 100%;
-
-    border: 1px solid color(dark-purple-1);
-    border-radius: border-radius(button);
-
-    color: color(white-1);
-    background-color: color(purple-1);
-
-    @include media(tablet) {
-        width: 28rem;
+.c-main-nav-sublist__item {
+    @include media(0, tablet) {
+        background-color: color(nav-dropdown); // #E6E3DF
     }
+}
 
-    &::after {
-        @include transition();
+// Level 2 links
+.c-main-nav-sublist__link {
+    @include transition;
 
-        content: '';
-        display: inline-block;
-        flex-shrink: 0;
+    display: block;
 
-        width: 3.4rem;
-        height: 1.6rem;
+    color: color(purple-1); // #54178E
+    text-decoration: none;
+    transition-property: color, background-color, text-decoration-color;
 
-        margin-left: 1.25rem;
+    font-family: Montserrat, sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 16px;
+    letter-spacing: 0;
 
-        background: url('../images/icon-arrow-right-white.svg') no-repeat center / contain;
+    @include media(0, tablet) {
+        padding: 12px 20px;
+    }
+    @include media(tablet) {
+        padding: 12px 20px;
 
-        transition-property: transform;
+        white-space: nowrap;
     }
 
     &:hover,
     &:focus {
-        border-color: color(purple-1);
-        background-color: color(dark-purple-1);
+        @include media(tablet) {
+            color: color(white-1); // #FFF
+            text-decoration: underline;
+            text-underline-offset: .3rem;
 
-        &::after {
-            transform: translateX(1rem);
+            background-color: color(purple-1); // #54178E
         }
+    }
+
+    &:focus-visible {
+        outline: 2px solid color(purple-1);
+        outline-offset: -2px;
     }
 }
 
+// Level 3 nested list — white well inside the beige dropdown
 .c-main-nav-sub__sublist {
-    margin-top: 10px;
-    width: 100%;
-    list-style: none;
-    a {
-        width: 100%;
-    }
+    @include list-reset;
+
+    background-color: color(white-1);
+
     @include media(0, tablet) {
-       padding-left: 50px;
+        // Break out of parent beige item; sit as a white block
+        margin: 0;
+    }
+
+    .c-main-nav-sub-sublist__item {
+        background-color: color(white-1);
+    }
+
+    // Level 3 links — regular weight, indented
+    .c-main-nav-sublist__link {
+        padding: 12px 20px 12px 40px;
+
+        font-weight: 400;
+        white-space: nowrap;
+
+        &:hover,
+        &:focus {
+            @include media(tablet) {
+                color: color(white-1); // #FFF
+                text-decoration: underline;
+                text-underline-offset: .3rem;
+
+                background-color: color(purple-1); // #54178E
+            }
+        }
     }
 }

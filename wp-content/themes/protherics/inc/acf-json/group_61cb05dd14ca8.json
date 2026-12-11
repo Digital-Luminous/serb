@@ -62,6 +62,27 @@
                     "layout": "block",
                     "prefix_label": 0,
                     "prefix_name": 1
+                },
+                {
+                    "key": "field_6b1d0a1e5c210",
+                    "label": "Equal columns (50/50)",
+                    "name": "equal_columns",
+                    "aria-label": "",
+                    "type": "true_false",
+                    "instructions": "On: both columns are 50% wide with a 20px gap. Off: the original widths.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "message": "",
+                    "default_value": 0,
+                    "ui": 1,
+                    "ui_on_text": "",
+                    "ui_off_text": "",
+                    "parent_repeater": "field_61cb064ae4f54"
                 }
             ]
         }
@@ -83,5 +104,5 @@
     "hide_on_screen": "",
     "active": true,
     "description": "",
-    "modified": 1646056668
+    "modified": 1796213171
 }

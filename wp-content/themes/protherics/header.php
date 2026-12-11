@@ -22,11 +22,11 @@ $header_logo_mobile_second = get_field( 'header_logo_mobile_second', 'option' );
 
 	<?php wp_head(); ?>
     
-    <link rel="icon" type="image/x-icon" href="<?php echo get_template_directory_uri(); ?>/front/static/images/favicon.ico">    
-    <link rel="icon" type="image/png" sizes="16x16" href="<?php echo get_template_directory_uri(); ?>/front/static/images/favicon-16x16.png">    
-    <link rel="icon" type="image/png" sizes="32x32" href="<?php echo get_template_directory_uri(); ?>/front/static/images/favicon-32x32.png">    
-    <link rel="icon" type="image/png" sizes="192x192" href="<?php echo get_template_directory_uri(); ?>/front/static/images/android-chrome-192x192.png">    
-    <link rel="icon" type="image/png" sizes="512x512" href="<?php echo get_template_directory_uri(); ?>/front/static/images/android-chrome-512x512.png">    
+    <link rel="icon" type="image/x-icon" href="<?php echo get_template_directory_uri(); ?>/front/static/images/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="<?php echo get_template_directory_uri(); ?>/front/static/images/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="<?php echo get_template_directory_uri(); ?>/front/static/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="<?php echo get_template_directory_uri(); ?>/front/static/images/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="<?php echo get_template_directory_uri(); ?>/front/static/images/android-chrome-512x512.png">
     <link rel="apple-touch-icon" sizes="180x180" href="<?php echo get_template_directory_uri(); ?>/front/static/images/apple-touch-icon.png">
     <?php if (get_current_blog_id() === 1) { ?> <!-- serb.com -->
         <!-- Google tag (gtag.js) --> 
@@ -104,7 +104,7 @@ function OptanonWrapper() { }
 						<?php endif; ?>
 					</div>
 					<div class="c-header__column">
-						<?php if ( $header_logo ) : ?>
+						<?php if ( $header_logo_second ) : ?>
 							<div class="c-header__logo c-header__logo--second">
 								<a href="<?php echo home_url(); ?>" class="c-header__link">
 									<img class="c-header__img c-header__img--bar" src="<?php echo esc_url( $header_logo_second['url'] ); ?>" alt="<?php echo esc_attr( $header_logo_second['alt'] ); ?>">
@@ -126,7 +126,7 @@ function OptanonWrapper() { }
 				</div>
 				<div class="c-header__row">
 					<div class="c-header__column">
-						<nav class="c-header__nav js-main-menu" aria-label="Main menu">
+						<nav id="main-menu" class="c-header__nav js-main-menu" aria-label="Main menu">
 							<div class="c-main-nav-box">
 								<?php
 									$menu_param = array(
@@ -146,7 +146,7 @@ function OptanonWrapper() { }
 							<?php do_action( 'wpml_language_switcher' ); ?>
 						</div>
 						<div class="c-header__region">
-							<button class="c-header__current-region t-size-16 t-upper ui-font-weight--bold ui-color--purple-1 js-open-regions-modal js-region-name"></button>
+							<button class="c-header__current-region t-h6--mobile t-h7--desktop t-upper ui-font-weight--bold ui-color--purple-1 js-open-regions-modal js-region-name"></button>
 						</div>
 						<?php if ( is_main_site() || str_contains(get_site_url(), 'veriton') ) : ?>
 							<div class="c-header__search-bar">

@@ -1,5 +1,6 @@
 <?php
 	$pins      = protherics_map_get_pins();
+	$map_note  = get_field( 'map_note' );
 	$locations = array();
 	$rows      = get_field( 'map_locations' );
 
@@ -104,7 +105,15 @@
 					<?php endforeach; ?>
 				</ul>
 			<?php endif; ?>
-			<div class="c-location-map__canvas js-location-map"></div>
+			<div class="c-location-map__stage">
+				<div class="c-location-map__canvas js-location-map"></div>
+				<button type="button" class="c-btn c-btn--secondary c-btn--small c-location-map__reset js-location-map-reset">
+					<?php esc_html_e( 'Reset map', 'protherics' ); ?>
+				</button>
+			</div>
+			<?php if ( $map_note ) : ?>
+				<div class="c-location-map__note"><?php echo wp_kses_post( $map_note ); ?></div>
+			<?php endif; ?>
 		</div>
 		<script type="application/json" class="js-location-map-data"><?php echo $map_json; ?></script>
 	</div>

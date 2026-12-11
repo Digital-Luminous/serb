@@ -5,6 +5,7 @@
 
     height: 100%;
     padding: 1.8rem 0;
+    overflow: visible;
 
     @include media(tablet) {
         padding: 2.4rem 0;
@@ -38,14 +39,6 @@
 }
 
 .c-header__img--menu{
-    display: none;
-}
-
-.l-header.is-open .c-header__img--menu {
-    display: block;
-}
-
-.l-header.is-open .c-header__img--bar {
     display: none;
 }
 
@@ -95,7 +88,7 @@
         transform-origin: top left;
 
         opacity: 0;
-        background-color: color(purple-1);
+        background-color: color(white-1);
     }
     @include media(tablet) {
         align-items: flex-end;
@@ -141,7 +134,7 @@
 }
 
 .l-header.is-open .c-header__current-region {
-    color: color(white-1);
+    color: color(purple-1);
 }
 
 .c-header__current-region {

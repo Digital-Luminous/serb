@@ -9,7 +9,7 @@ if ( $breadcrumbs ) {
 	echo protherics_breadcrumbs();
 }
 ?>
-<section class="l-section l-hero-text">
+<section class="l-section l-hero-text s-regular-bottom<?php echo $breadcrumbs ? '' : ' l-hero-text--no-breadcrumbs'; ?>">
 	<div class="l-inner">
 		<div class="c-hero-text">
 			<?php if ( $img ) : ?>

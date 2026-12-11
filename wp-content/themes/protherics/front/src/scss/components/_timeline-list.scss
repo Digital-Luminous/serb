@@ -1,4 +1,6 @@
 .c-timeline-list {
+    --timeline-stack-gap: 24;
+
     @include list-reset;
 
     position: relative;
@@ -24,6 +26,7 @@
 }
 
 .c-timeline-list__item::after {
+    z-index: z-index(base);
     left: 50%;
 }
 

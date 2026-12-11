@@ -1,6 +1,6 @@
 .c-about-page-banner {
 	background-color: color(white-1);
-	margin-bottom: 10rem;
+	margin-bottom: 5rem;
 
 	@include media(mobile) {
 		position: relative;
@@ -12,12 +12,23 @@
 	}
 
 	@include media(desktop-small) {
-		min-height: 67rem;
+		// Figma: About SERB banner is 540px tall (was 670px) at desktop.
+		min-height: 54rem;
 	}
 
 	@include media(0, mobile) {
 		display: flex;
 		flex-direction: column-reverse;
+	}
+
+}
+
+// Keep top-of-page banners aligned with pages that show breadcrumbs (.l-breadcrumbs ≈ 6rem).
+// Use margin (not padding): media is position:absolute; top:0 and would cover padding.
+// Desktop/tablet only — on phone the image stays flush under the header like stage.
+.l-main > .c-about-page-banner--no-breadcrumbs:first-child {
+	@include media(mobile) {
+		margin-top: 6rem;
 	}
 }
 
@@ -49,11 +60,14 @@
 
 	@include media(desktop-small) {
 		max-width: 577px;
-		padding-top: 139px;
-		padding-bottom: 139px;
+		// Text block is ~355px; 92px each side gives the 540px Figma height.
+		padding-top: 92px;
+		padding-bottom: 92px;
 	}
 
 	@include media(0, mobile) {
+		position: relative;
+		z-index: 2;
 		width: 100%;
 		max-width: 100%;
 		padding: 0 1.7rem;
@@ -64,29 +78,36 @@
 	display: inline-block;
 	max-width: 100%;
 	margin: 0 0 2.4rem;
-	padding: 1.2rem 2.4rem;
+	padding: 10px 40px;
 	border-radius: 4050px;
 	font-family: font(main);
 	font-weight: font-weight(bold);
-	font-size: font-size(size-32);
-	line-height: 3.6rem;
-	letter-spacing: 0;
+	@include type-mobile(h1);
+	letter-spacing: -1px;
 	color: #F5F2EF;
 	background-color: color(purple-1);
 	overflow-wrap: anywhere;
 
+	// Phone: pull only the lozenge over the image (same idea as .c-hero-text / Leadership).
+	@include media(0, mobile) {
+		position: relative;
+		z-index: 3;
+		margin-top: -3.2rem;
+	}
+
 	@include media(mobile) {
 		margin-bottom: 3.2rem;
-		padding: 1.6rem 3.2rem;
-		font-size: font-size(size-40);
-		line-height: 4.4rem;
+		padding: 10px 40px;
+	}
+
+	// Tablet keeps the mobile size (type-mobile above), desktop size from 1024px
+	@include media($type-desktop-breakpoint) {
+		@include type-values(h1, desktop);
 	}
 
 	@include media(desktop-small) {
 		margin-bottom: 4.5rem;
-		padding: 2rem 4rem;
-		font-size: font-size(size-52);
-		line-height: 6rem;
+		padding: 10px 40px;
 	}
 }
 
@@ -94,20 +115,9 @@
 	margin: 0;
 	font-family: font(main);
 	font-weight: font-weight(bold);
-	font-size: font-size(size-24);
-	line-height: 3rem;
+	@include typo-style(h4);
 	letter-spacing: 0;
 	color: color(purple-1);
-
-	@include media(mobile) {
-		font-size: font-size(size-28);
-		line-height: 3.4rem;
-	}
-
-	@include media(desktop-small) {
-		font-size: font-size(size-32);
-		line-height: 3.8rem;
-	}
 }
 
 .c-about-page-banner__description {
@@ -116,49 +126,16 @@
 	color: color(black-2);
 	font-family: font(main);
 	font-weight: font-weight(normal);
-	font-size: font-size(size-16);
-	line-height: 2.4rem;
+	@include typo-style(body);
 	letter-spacing: 0;
-
-	@include media(mobile) {
-		font-size: font-size(size-18);
-		line-height: 2.6rem;
-	}
-
-	@include media(desktop-small) {
-		font-size: font-size(size-20);
-		line-height: 3rem;
-	}
 
 	&,
 	* {
+		@include typo-style(body);
+
 		font-family: font(main);
 		font-weight: font-weight(normal);
 		letter-spacing: 0;
-	}
-
-	@include media(0, mobile) {
-		&,
-		* {
-			font-size: font-size(size-16);
-			line-height: 2.4rem;
-		}
-	}
-
-	@include media(mobile) {
-		&,
-		* {
-			font-size: font-size(size-18);
-			line-height: 2.6rem;
-		}
-	}
-
-	@include media(desktop-small) {
-		&,
-		* {
-			font-size: font-size(size-20);
-			line-height: 3rem;
-		}
 	}
 }
 
@@ -191,7 +168,8 @@
 		max-width: none;
 		height: 510px;
 		display: block;
-		margin-bottom: 7.2rem;
+		// Space for the content overlap is handled by content margin-top.
+		margin-bottom: 0;
 		padding: 0;
 		overflow: hidden;
 	}
